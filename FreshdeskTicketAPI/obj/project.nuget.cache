@@ -1,0 +1,29 @@
+{
+  "version": 2,
+  "dgSpecHash": "A5YwJ8XPP5k=",
+  "success": true,
+  "projectFilePath": "E:\\HCL_TASKS\\FreshdeskTicketAPI\\FreshdeskTicketAPI.csproj",
+  "expectedPackageFiles": [
+    "C:\\Users\\G. Dhanya\\.nuget\\packages\\microsoft.extensions.apidescription.server\\10.0.0\\microsoft.extensions.apidescription.server.10.0.0.nupkg.sha512",
+    "C:\\Users\\G. Dhanya\\.nuget\\packages\\microsoft.extensions.http\\10.0.3\\microsoft.extensions.http.10.0.3.nupkg.sha512",
+    "C:\\Users\\G. Dhanya\\.nuget\\packages\\microsoft.openapi\\2.4.1\\microsoft.openapi.2.4.1.nupkg.sha512",
+    "C:\\Users\\G. Dhanya\\.nuget\\packages\\swashbuckle.aspnetcore\\10.1.3\\swashbuckle.aspnetcore.10.1.3.nupkg.sha512",
+    "C:\\Users\\G. Dhanya\\.nuget\\packages\\swashbuckle.aspnetcore.swagger\\10.1.3\\swashbuckle.aspnetcore.swagger.10.1.3.nupkg.sha512",
+    "C:\\Users\\G. Dhanya\\.nuget\\packages\\swashbuckle.aspnetcore.swaggergen\\10.1.3\\swashbuckle.aspnetcore.swaggergen.10.1.3.nupkg.sha512",
+    "C:\\Users\\G. Dhanya\\.nuget\\packages\\swashbuckle.aspnetcore.swaggerui\\10.1.3\\swashbuckle.aspnetcore.swaggerui.10.1.3.nupkg.sha512"
+  ],
+  "logs": [
+    {
+      "code": "NU1510",
+      "level": "Warning",
+      "message": "PackageReference Microsoft.Extensions.Http will not be pruned. Consider removing this package from your dependencies, as it is likely unnecessary.",
+      "projectPath": "E:\\HCL_TASKS\\FreshdeskTicketAPI\\FreshdeskTicketAPI.csproj",
+      "warningLevel": 1,
+      "filePath": "E:\\HCL_TASKS\\FreshdeskTicketAPI\\FreshdeskTicketAPI.csproj",
+      "libraryId": "Microsoft.Extensions.Http",
+      "targetGraphs": [
+        "net10.0"
+      ]
+    }
+  ]
+}

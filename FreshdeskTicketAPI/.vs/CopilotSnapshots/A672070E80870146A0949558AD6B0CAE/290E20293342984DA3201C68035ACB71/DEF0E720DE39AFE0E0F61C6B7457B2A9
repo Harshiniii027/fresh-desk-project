@@ -1,0 +1,47 @@
+﻿using Microsoft.AspNetCore.Mvc;
+using FreshdeskTicketAPI.Services;
+using FreshdeskTicketAPI.Models;
+
+namespace FreshdeskTicketAPI.Controllers
+{
+    [Route("api/[controller]")]
+    [ApiController]
+    public class TicketsController : ControllerBase
+    {
+        private readonly FreshdeskService _freshdeskService;
+
+        public TicketsController(FreshdeskService freshdeskService)
+        {
+            _freshdeskService = freshdeskService;
+        }
+
+        [HttpGet]
+        public async Task<IActionResult> GetTickets()
+        {
+            var result = await _freshdeskService.GetTickets();
+            return Ok(result);
+        }
+
+        [HttpPost]
+        public async Task<IActionResult> CreateTicket([FromBody] Ticket ticket)
+        {
+            var result = await _freshdeskService.CreateTicket(ticket);
+            return Ok(result);
+        }
+
+        [HttpPut("{id}")]
+        public async Task<IActionResult> UpdateTicket(int id, [FromBody] UpdateTicketDTO ticket)
+        {
+            var result = await _freshdeskService.UpdateTicket(id, ticket);
+            return Ok(result);
+        }
+
+
+        [HttpDelete("{id}")]
+        public async Task<IActionResult> DeleteTicket(int id)
+        {
+            var result = await _freshdeskService.DeleteTicket(id);
+            return Ok(result);
+        }
+    }
+}

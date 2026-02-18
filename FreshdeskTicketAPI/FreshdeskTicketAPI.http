@@ -1,0 +1,6 @@
+@FreshdeskTicketAPI_HostAddress = http://localhost:5219
+
+GET {{FreshdeskTicketAPI_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

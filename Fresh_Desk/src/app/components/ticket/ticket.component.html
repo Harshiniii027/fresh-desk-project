@@ -1,0 +1,92 @@
+<h2>{{ isEditMode ? 'Update Ticket' : 'Create Ticket' }}</h2>
+
+<form (ngSubmit)="submitTicket()">
+
+  <!-- Subject -->
+   <strong>Subject:</strong>
+  <input
+    type="text"
+    placeholder="Subject"
+    [(ngModel)]="ticket.subject"
+    name="subject"
+    required
+  />
+  <br /><br />
+
+  <!-- Description -->
+   <strong>Description:</strong>
+  <textarea
+    placeholder="Description"
+    [(ngModel)]="ticket.description"
+    name="description"
+    required>
+  </textarea>
+  <br /><br />
+
+  <!-- Email (Create only) -->
+      <strong>Email:</strong>
+
+  <input
+    *ngIf="!isEditMode"
+    type="email"
+    placeholder="Requester Email"
+    [(ngModel)]="ticket.email"
+    name="email"
+    required
+  />
+  <br /><br />
+
+  <!-- Status -->
+   <strong>Status:</strong>
+  <select [(ngModel)]="ticket.status" name="status">
+    <option [value]="2">Open</option>
+    <option [value]="3">Pending</option>
+    <option [value]="4">Resolved</option>
+    <option [value]="5">Closed</option>
+  </select>
+  <br /><br />
+
+  <!-- Priority -->
+   <strong>Priority:</strong>
+  <select [(ngModel)]="ticket.priority" name="priority">
+    <option [value]="1">Low</option>
+    <option [value]="2">Medium</option>
+    <option [value]="3">High</option>
+    <option [value]="4">Urgent</option>
+  </select>
+  <br /><br />
+
+  <!-- Submit / Cancel -->
+  <button type="submit">
+    {{ isEditMode ? 'Update Ticket' : 'Create Ticket' }}
+  </button>
+
+  <button
+    type="button"
+    *ngIf="isEditMode"
+    (click)="resetForm()">
+    Cancel
+  </button>
+
+</form>
+
+<hr />
+
+<!-- View tickets -->
+<button class="view-btn" (click)="viewTickets()">View Tickets</button>
+
+<hr />
+
+<!-- Ticket list -->
+<div *ngFor="let t of tickets" class="ticket-card">
+
+  <p><b>ID:</b> {{ t.id }}</p>
+  <p><b>Subject:</b> {{ t.subject }}</p>
+  <p><b>Status:</b> {{ t.status }}</p>
+ 
+  <div class="ticket-actions">
+    <button class="edit-btn" (click)="editTicket(t)">Edit</button>
+    <button class="delete-btn" (click)="deleteTicket(t.id)">Delete</button>
+  </div>
+
+</div>
